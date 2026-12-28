@@ -1,0 +1,30 @@
+# 本地生成的文件
+/checks/
+/dist/
+/msibuild/
+/payload/*
+!/payload/使用说明.txt
+*.log
+*.bak
+*.msi
+*.cab
+*.user
+.vs/
+.vscode/
+__pycache__/
+.venv/
+
+# 机器列表、登录信息和密钥
+数据/
+vault/
+*.xml
+*.cred
+*.pem
+*.ppk
+*.pfx
+*.key
+id_rsa*
+id_ed25519*
+.env
+.env.*
+.hycloud_ossutil_config

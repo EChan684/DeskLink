@@ -1,0 +1,380 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:sh="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+ Title="DeskLink" Width="1060" Height="752" MinWidth="822" MinHeight="540" WindowStartupLocation="CenterScreen" Background="#F8F9FB" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="17" Foreground="#19212F" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+<sh:WindowChrome.WindowChrome><sh:WindowChrome GlassFrameThickness="0" ResizeBorderThickness="6" CaptionHeight="38" CornerRadius="0" UseAeroCaptionButtons="False"/></sh:WindowChrome.WindowChrome>
+<Window.Resources>
+ <sys:Double x:Key="Body">17</sys:Double>
+ <sys:Double x:Key="Small">15</sys:Double>
+ <sys:Double x:Key="Large">18</sys:Double>
+ <Style TargetType="ScrollBar">
+  <Setter Property="Width" Value="12"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+   <Grid Background="Transparent" Margin="0,3">
+    <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+     <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+     <Track.Thumb><Thumb MinHeight="22">
+      <Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Border Margin="2,0,3,0" CornerRadius="4" Background="#A4AEBE" x:Name="ThumbBg"/>
+       <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ThumbBg" Property="Background" Value="#6D7A8F"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Thumb.Template>
+     </Thumb></Track.Thumb>
+     <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+    </Track>
+   </Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="FontSize" Value="{DynamicResource Small}"/><Setter Property="Foreground" Value="#515D70"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+ <Style x:Key="Label" TargetType="TextBlock"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontSize" Value="{DynamicResource Body}"/><Setter Property="Foreground" Value="#273347"/><Setter Property="Margin" Value="0,0,12,0"/></Style>
+ <Style x:Key="Section" TargetType="Border"><Setter Property="Background" Value="White"/><Setter Property="CornerRadius" Value="16"/><Setter Property="BorderBrush" Value="#E1E5EB"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="20,2"/></Style>
+ <Style x:Key="Line" TargetType="Border"><Setter Property="BorderBrush" Value="#E7EAF0"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="MinHeight" Value="54"/></Style>
+ <Style TargetType="Button">
+  <Setter Property="Foreground" Value="#24334A"/><Setter Property="Background" Value="White"/><Setter Property="FontSize" Value="{DynamicResource Body}"/>
+  <Setter Property="BorderBrush" Value="#D9DFE7"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="16,0"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Grid>
+    <Border x:Name="Bg" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <Border x:Name="Overlay" Background="Transparent" CornerRadius="10" IsHitTestVisible="False"/>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Overlay" Property="Background" Value="#10043880"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Overlay" Property="Background" Value="#23001840"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Overlay" Property="BorderBrush" Value="#2684E8"/><Setter TargetName="Overlay" Property="BorderThickness" Value="2"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="Plain" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+  <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="9,0"/><Setter Property="FontSize" Value="{DynamicResource Small}"/><Setter Property="Foreground" Value="#135FB6"/>
+ </Style>
+ <Style x:Key="Caption" TargetType="Button">
+  <Setter Property="Width" Value="46"/><Setter Property="Height" Value="34"/><Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="11"/><Setter Property="Foreground" Value="#454E5B"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Focusable" Value="False"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="CapBg" Background="{TemplateBinding Background}" CornerRadius="6" Margin="1,0"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CapBg" Property="Background" Value="#E6ECF4"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="CapBg" Property="Background" Value="#D5DFEE"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="CaptionClose" TargetType="Button" BasedOn="{StaticResource Caption}">
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="CloseBg" Background="Transparent" CornerRadius="6" Margin="1,0"><ContentPresenter x:Name="CloseGlyph" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CloseBg" Property="Background" Value="#E81123"/><Setter Property="Foreground" Value="White"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="CloseBg" Property="Background" Value="#C81020"/><Setter Property="Foreground" Value="White"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="ToolChip" TargetType="Button">
+  <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#DCE2EC"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Height" Value="34"/><Setter Property="Padding" Value="12,0"/><Setter Property="FontSize" Value="{DynamicResource Small}"/><Setter Property="Foreground" Value="#32435B"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="ChipBg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ChipBg" Property="Background" Value="#F0F5FC"/><Setter TargetName="ChipBg" Property="BorderBrush" Value="#C5D2E4"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="ChipBg" Property="Background" Value="#E2ECF9"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="ToolChipDanger" TargetType="Button" BasedOn="{StaticResource ToolChip}">
+  <Setter Property="Width" Value="34"/><Setter Property="Padding" Value="0"/><Setter Property="Foreground" Value="#54647A"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="ChipBg" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ChipBg" Property="Background" Value="#FEE4E2"/><Setter TargetName="ChipBg" Property="BorderBrush" Value="#F5C2C0"/><Setter Property="Foreground" Value="#B42318"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="ChipBg" Property="Background" Value="#FECDCA"/><Setter Property="Foreground" Value="#912018"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox">
+  <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="9,0"/><Setter Property="Height" Value="40"/><Setter Property="MaxLength" Value="500"/>
+  <Setter Property="Foreground" Value="#111D30"/><Setter Property="FontSize" Value="{DynamicResource Large}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="CaretBrush" Value="#0065CB"/><Setter Property="SelectionBrush" Value="#2587EB"/>
+  <Setter Property="TextAlignment" Value="Right"/><Setter Property="VerticalAlignment" Value="Center"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+   <Grid>
+    <Border x:Name="Box" BorderThickness="1" CornerRadius="8" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}">
+     <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Stretch"/>
+    </Border>
+    <TextBlock x:Name="Water" Margin="11,0" Foreground="#5C697C" Text="{TemplateBinding Tag}" TextAlignment="{TemplateBinding TextAlignment}" FontSize="{DynamicResource Small}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" Visibility="Collapsed"/>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="Text" Value=""><Setter TargetName="Water" Property="Visibility" Value="Visible"/></Trigger>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="Background" Value="#F1F5FA"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#1974D9"/><Setter TargetName="Box" Property="Background" Value="#F7FBFF"/><Setter TargetName="Water" Property="Visibility" Value="Collapsed"/></Trigger>
+    <Trigger Property="IsReadOnly" Value="True"><Setter TargetName="Box" Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#465369"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBoxItem">
+  <Setter Property="Foreground" Value="#182641"/><Setter Property="FontSize" Value="{DynamicResource Body}"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+   <Border x:Name="Item" Background="Transparent" Padding="11,9" CornerRadius="8"><DockPanel>
+    <Path x:Name="Tick" Stroke="#0D67CA" StrokeThickness="2" Data="M0,6 L5,11 14,1" Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Hidden"/>
+    <ContentPresenter VerticalAlignment="Center"/></DockPanel></Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tick" Property="Visibility" Value="Visible"/><Setter Property="Foreground" Value="#0759AF"/></Trigger>
+    <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#E5F0FF"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="Height" Value="40"/><Setter Property="VerticalAlignment" Value="Center"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+   <Grid>
+    <ToggleButton ClickMode="Press" Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+     <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+      <Border x:Name="Frame" Background="Transparent" CornerRadius="8"><Path Margin="0,0,11,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="#196AC9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeThickness="1.8" Data="M0,5 L5,0 10,5 M0,10 L5,15 10,10"/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#EEF5FE"/></Trigger></ControlTemplate.Triggers>
+     </ControlTemplate></ToggleButton.Template>
+    </ToggleButton>
+    <TextBlock Text="{Binding SelectionBoxItem,RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" TextAlignment="Right" Margin="8,0,32,0" FontSize="{DynamicResource Body}" Foreground="#105DB6" IsHitTestVisible="False"/>
+    <Border x:Name="Focus" CornerRadius="8" IsHitTestVisible="False"/>
+    <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" PopupAnimation="Fade" Focusable="False">
+     <Border Background="White" MinWidth="300" Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" BorderBrush="#CBD5E2" BorderThickness="1" CornerRadius="12" Padding="5">
+      <ScrollViewer MaxHeight="315" VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+     </Border>
+    </Popup>
+   </Grid>
+   <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Focus" Property="BorderBrush" Value="#2479DB"/><Setter TargetName="Focus" Property="BorderThickness" Value="1"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style x:Key="Switch" TargetType="CheckBox">
+  <Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+   <DockPanel Background="Transparent">
+    <Border DockPanel.Dock="Right" Background="#8794A6" Width="46" Height="27" CornerRadius="14" x:Name="Track" Margin="10,0" Padding="3">
+     <Ellipse Width="21" Height="21" Fill="White" HorizontalAlignment="Left" x:Name="Dot"/>
+    </Border>
+    <ContentPresenter VerticalAlignment="Center"/>
+   </DockPanel>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#1074DC"/><Setter TargetName="Dot" Property="HorizontalAlignment" Value="Right"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Track" Property="BorderBrush" Value="#063B82"/><Setter TargetName="Track" Property="BorderThickness" Value="1"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+</Window.Resources>
+<Grid Background="#F7F8FA">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="278" x:Name="Sidebar"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Border BorderThickness="0,0,1,0" BorderBrush="#DCE2EC">
+  <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint=".5,1"><GradientStop Color="#E9EFF8" Offset="0"/><GradientStop Color="#EFF2F7" Offset=".55"/><GradientStop Color="#E9EDF4" Offset="1"/></LinearGradientBrush></Border.Background>
+  <DockPanel Margin="17,30,17,18">
+   <StackPanel DockPanel.Dock="Top">
+    <StackPanel Orientation="Horizontal" Margin="6,2,0,24">
+     <Border x:Name="AppMark" CornerRadius="10" Width="38" Height="38">
+      <Border.Background><LinearGradientBrush StartPoint=".25,0" EndPoint=".6,1"><GradientStop Color="#55ACFF" Offset="0"/><GradientStop Color="#0465DA" Offset="1"/></LinearGradientBrush></Border.Background>
+      <Path Stroke="White" StrokeThickness="1.75" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M2,0 L20,0 Q22,0 22,2 V13 Q22,15 20,15 H2 Q0,15 0,13 V2 Q0,0 2,0 Z M11,15 V19 M6,19 H16 M6,5 L9,8 6,11 M12,11 H16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+     <TextBlock Text="DeskLink" FontSize="22" FontWeight="Bold" Foreground="#10213A" Margin="12,0,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <Grid>
+     <Border CornerRadius="11" Background="#DDE4EE" Height="42"/>
+     <TextBox x:Name="Search" TextAlignment="Left" Padding="36,0,9,0" Height="42" FontSize="{DynamicResource Body}" AutomationProperties.Name="搜索机器"/>
+     <Path Data="M13,6.5 A6.5,6.5 0 1 1 0,6.5 A6.5,6.5 0 1 1 13,6.5 M11.5,11.5 L17,17" StrokeThickness="1.7" Stroke="#526178" StrokeEndLineCap="Round" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="13,0,0,0" IsHitTestVisible="False"/>
+     <TextBlock x:Name="Placeholder" IsHitTestVisible="False" VerticalAlignment="Center" Margin="40,0,0,0" FontSize="{DynamicResource Small}" Foreground="#47566D" Text="搜索机器"/>
+    </Grid>
+    <DockPanel Margin="7,18,0,6">
+     <Button DockPanel.Dock="Right" x:Name="Add" Style="{StaticResource Plain}" ToolTip="添加机器  Ctrl+N" AutomationProperties.Name="添加机器"><StackPanel Orientation="Horizontal">
+      <Path Stroke="#135FB6" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M0,6 H12 M6,0 V12" VerticalAlignment="Center" Margin="0,0,5,0"/><TextBlock Text="添加"/>
+     </StackPanel></Button>
+     <TextBlock x:Name="Count" Foreground="#505E72" FontSize="{DynamicResource Small}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </StackPanel>
+   <StackPanel DockPanel.Dock="Bottom" Margin="6,12,6,2">
+    <UniformGrid Rows="1" Columns="2" Margin="0,0,0,4">
+     <Button x:Name="Import" Style="{StaticResource Plain}" ToolTip="从 XML 文件导入机器列表" Content="导入配置"/>
+     <Button x:Name="Export" Style="{StaticResource Plain}" ToolTip="导出已保存的机器列表" Content="导出配置"/>
+    </UniformGrid>
+    <Border Height="1" Background="#D5DCE6" Margin="0,8,0,15"/>
+    <StackPanel Orientation="Horizontal">
+     <Path Data="M2,8 H14 Q16,8 16,10 V18 Q16,20 14,20 H2 Q0,20 0,18 V10 Q0,8 2,8 M3,8 V5 A5,5 0 0 1 13,5 V8 M8,13 V16" Stroke="#536178" StrokeThickness="1.55" VerticalAlignment="Center" Margin="2,0,10,0"/>
+     <TextBlock Text="仅本机保存配置" Style="{StaticResource Hint}" VerticalAlignment="Center" ToolTip="不保存密码或私钥内容"/>
+    </StackPanel>
+   </StackPanel>
+   <Grid>
+    <TextBlock x:Name="Empty" Visibility="Collapsed" Style="{StaticResource Hint}" HorizontalAlignment="Center" Margin="0,25,0,0"/>
+    <ListBox x:Name="Hosts" Background="Transparent" BorderThickness="0" Padding="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+     <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+       <Border x:Name="Row" Background="Transparent" CornerRadius="12" Padding="12,12" Margin="0,1,0,5"><ContentPresenter/></Border>
+       <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#DFE6F0"/></Trigger>
+        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#CEDFF8"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="#146ED0"/><Setter TargetName="Row" Property="BorderThickness" Value="1"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+     </Style></ListBox.ItemContainerStyle>
+     <ListBox.ItemTemplate><DataTemplate>
+      <DockPanel ToolTip="{Binding Address}">
+       <Path Data="M2,0 H21 Q23,0 23,2 V14 Q23,16 21,16 H2 Q0,16 0,14 V2 Q0,0 2,0 Z M11.5,16 V20 M6,20 H17" Stroke="#115BBA" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="1,0,12,0"/>
+       <StackPanel>
+        <TextBlock Text="{Binding Name}" Foreground="#102B4E" FontSize="{DynamicResource Large}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding HostLabel}" Margin="0,3,0,0" FontSize="{DynamicResource Small}" Foreground="#354F70" TextTrimming="CharacterEllipsis"/>
+       </StackPanel>
+      </DockPanel>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </Grid>
+  </DockPanel>
+ </Border>
+ <DockPanel Grid.Column="1">
+  <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,6,0" sh:WindowChrome.IsHitTestVisibleInChrome="True">
+   <Button x:Name="Min" Style="{StaticResource Caption}" Content="&#xE921;" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+   <Button x:Name="Max" Style="{StaticResource Caption}" Content="&#xE922;" ToolTip="最大化" AutomationProperties.Name="最大化"/>
+   <Button x:Name="Exit" Style="{StaticResource CaptionClose}" Content="&#xE8BB;" ToolTip="关闭" AutomationProperties.Name="关闭"/>
+  </StackPanel>
+  <Border DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" BorderBrush="#E1E5EC" Padding="30,17,34,18" Background="#FAFBFD">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <Button x:Name="Terminal" ToolTip="保存并打开 SSH 终端" Background="Transparent" BorderThickness="0" Margin="0,0,8,0" Padding="10,0">
+      <StackPanel Orientation="Horizontal">
+       <Path Data="M2,0 H19 Q21,0 21,2 V14 Q21,16 19,16 H2 Q0,16 0,14 V2 Q0,0 2,0 Z M5,5 L8,8 5,11 M11,11 H16" Stroke="#32435B" StrokeThickness="1.6" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,8,0"/>
+       <TextBlock Text="打开终端"/>
+      </StackPanel>
+     </Button>
+     <Button x:Name="Save" Content="保存" ToolTip="保存配置  Ctrl+S" MinWidth="86" Margin="0"/>
+    </StackPanel>
+    <TextBlock x:Name="Status" VerticalAlignment="Center" FontSize="{DynamicResource Small}" Foreground="#43546C" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Border>
+  <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" Focusable="False" PanningMode="VerticalOnly">
+   <Grid MaxWidth="900">
+    <StackPanel Margin="34,5,34,20" x:Name="Inner">
+     <DockPanel Margin="3,4,0,22">
+      <Viewbox Width="116" Height="96" x:Name="Monitor" Margin="0,0,22,0" VerticalAlignment="Center">
+       <Canvas Width="124" Height="98">
+        <Ellipse Width="75" Height="5" Canvas.Top="91" Canvas.Left="24" Fill="#24213660"><Ellipse.Effect><BlurEffect Radius="5"/></Ellipse.Effect></Ellipse>
+        <Path Data="M49,73 H75 L77,89 Q78,91 84,92 H40 Q46,91 47,89 Z">
+         <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#728096"/><GradientStop Offset="0.42" Color="#BBC3CF"/><GradientStop Offset="0.85" Color="#E5E9EF"/><GradientStop Offset="1" Color="#ACB7C5"/></LinearGradientBrush></Path.Fill>
+        </Path>
+        <Rectangle Width="47" Height="2" Canvas.Top="92" Canvas.Left="38.5" RadiusX="1" RadiusY="1" Fill="#96A3B4"/>
+        <Border Width="122" Height="78" Canvas.Top="1" Canvas.Left="1" Background="#182333" BorderBrush="#6D7D90" BorderThickness="1" CornerRadius="7"/>
+        <Canvas Canvas.Left="5" Canvas.Top="5" Width="114" Height="70">
+         <Canvas.Clip><RectangleGeometry Rect="0,0,114,70" RadiusX="3.5" RadiusY="3.5"/></Canvas.Clip>
+         <Rectangle Width="114" Height="70"><Rectangle.Fill><LinearGradientBrush StartPoint=".2,0" EndPoint=".9,1"><GradientStop Offset="0" Color="#93DAFE"/><GradientStop Offset=".48" Color="#458CFF"/><GradientStop Offset="1" Color="#6565E7"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+         <Path Data="M-3,35 C18,34 45,16 57,-2 H102 C64,17 57,67 -2,67 Z">
+          <Path.Fill><LinearGradientBrush StartPoint="0,.7" EndPoint="1,.3"><GradientStop Offset="0" Color="#D7FAFF"/><GradientStop Offset=".48" Color="#61B9FF"/><GradientStop Offset="1" Color="#2772EC"/></LinearGradientBrush></Path.Fill>
+         </Path>
+         <Path Data="M-1,50 C62,57 65,-5 121,1 V73 H-1 Z">
+          <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint=".6,.75"><GradientStop Offset=".12" Color="#9EECFF"/><GradientStop Offset=".46" Color="#2C82FD"/><GradientStop Offset="1" Color="#1D35B2"/></LinearGradientBrush></Path.Fill>
+         </Path>
+         <Path Data="M18,71 C63,58 84,11 122,19 V73 Z">
+          <Path.Fill><LinearGradientBrush StartPoint=".3,0" EndPoint=".65,.8"><GradientStop Offset="0" Color="#E6ECFF"/><GradientStop Offset=".27" Color="#ABBCFF"/><GradientStop Offset="1" Color="#5A60DE"/></LinearGradientBrush></Path.Fill>
+         </Path>
+         <Path Data="M45,73 C70,57 95,44 116,42 V73 Z" Fill="#363BAF"/>
+        </Canvas>
+       </Canvas>
+      </Viewbox>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="12,4,0,0">
+       <Button x:Name="Copy" Style="{StaticResource ToolChip}" ToolTip="复制配置" AutomationProperties.Name="复制配置">
+        <StackPanel Orientation="Horizontal">
+         <Path Width="15" Height="15" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeLineJoin="Round" Data="M5,4 H13 Q14.5,4 14.5,5.5 V14 Q14.5,15.5 13,15.5 H6.5 Q5,15.5 5,14 Z M2,11.5 H1 V2 Q1,0.5 2.5,0.5 H10.5 V1.5" VerticalAlignment="Center"/>
+         <TextBlock x:Name="CopyText" Text="复制配置" Margin="6,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+       </Button>
+       <Button x:Name="Delete" Style="{StaticResource ToolChipDanger}" ToolTip="移除机器" AutomationProperties.Name="移除机器" Margin="8,0,0,0">
+        <Path Width="15" Height="15" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M1,3.5 H15 M5,3.5 L5.8,1 H10.2 L11,3.5 M2.5,3.5 L3.3,14 Q3.4,15.2 4.8,15.2 H11.2 Q12.6,15.2 12.7,14 L13.5,3.5 M6.2,6.8 V12.2 M9.8,6.8 V12.2"/>
+       </Button>
+      </StackPanel>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock x:Name="Heading" FontWeight="SemiBold" FontSize="29" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+       <TextBlock x:Name="Subtitle" FontSize="{DynamicResource Body}" Foreground="#53637A" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
+       <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+        <Button x:Name="Connect" Height="40" MinWidth="156" Padding="18,0" ToolTip="保存并打开远程桌面  Ctrl+Enter" Foreground="White" Background="#0669D8" BorderThickness="0" FontWeight="SemiBold">
+         <StackPanel Orientation="Horizontal">
+          <Path Data="M2,0 H18 Q20,0 20,2 V12 Q20,14 18,14 H2 Q0,14 0,12 V2 Q0,0 2,0 Z M10,14 V17 M6,17 H14" Stroke="White" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <TextBlock x:Name="ConnectLabel" Text="打开远程桌面" VerticalAlignment="Center"/>
+         </StackPanel>
+        </Button>
+        <Button x:Name="Transfer" Height="40" Padding="16,0" Margin="10,0,0,0" ToolTip="多通道分片断点续传文件或视频数据集">
+         <StackPanel Orientation="Horizontal">
+          <Path Data="M8,12 V1 M3,6 L8,1 13,6 M1,12 V15 Q1,16 2,16 H14 Q15,16 15,15 V12" Stroke="#24334A" StrokeThickness="1.65" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,7,0"/>
+          <TextBlock Text="传输文件" VerticalAlignment="Center"/>
+         </StackPanel>
+        </Button>
+       </StackPanel>
+      </StackPanel>
+     </DockPanel>
+     <Border Style="{StaticResource Section}">
+      <StackPanel>
+       <Border Style="{StaticResource Line}">
+        <DockPanel><TextBlock Text="机器名称" Style="{StaticResource Label}"/><TextBox x:Name="MachineName" MaxLength="80" Tag="例如 云端训练机" AutomationProperties.Name="机器名称"/></DockPanel>
+       </Border>
+       <DockPanel MinHeight="54"><TextBlock Text="连接方式" Style="{StaticResource Label}"/><ComboBox x:Name="Mode" AutomationProperties.Name="连接方式"/></DockPanel>
+      </StackPanel>
+     </Border>
+     <TextBlock x:Name="Help" Style="{StaticResource Hint}" Margin="12,9,10,18"/>
+     <Border Style="{StaticResource Section}">
+      <StackPanel>
+       <Border Style="{StaticResource Line}">
+        <DockPanel><TextBlock x:Name="AddressLabel" Style="{StaticResource Label}"/><TextBox x:Name="Address" MaxLength="253" AutomationProperties.Name="机器地址"/></DockPanel>
+       </Border>
+       <Border x:Name="UserLine" Style="{StaticResource Line}">
+        <DockPanel><TextBlock Text="SSH 用户名" Style="{StaticResource Label}"/><TextBox x:Name="User" MaxLength="128" Tag="使用默认用户" AutomationProperties.Name="SSH 用户名"/></DockPanel>
+       </Border>
+       <DockPanel MinHeight="54">
+        <TextBlock x:Name="PortLabel" Style="{StaticResource Label}"/>
+        <TextBox x:Name="Port" MaxLength="5" Tag="默认 22" AutomationProperties.Name="主机端口"/>
+       </DockPanel>
+       <Border x:Name="DesktopGroup" MinHeight="54" BorderThickness="0,1,0,0" BorderBrush="#E7EAF0">
+        <DockPanel><TextBlock x:Name="DesktopLabel" Style="{StaticResource Label}"/>
+         <Path x:Name="Lock" DockPanel.Dock="Right" Data="M2,7 H12 Q14,7 14,9 V16 Q14,18 12,18 H2 Q0,18 0,16 V9 Q0,7 2,7 M3,7 V4 A4,4 0 0 1 11,4 V7" Stroke="#68768D" StrokeThickness="1.5" VerticalAlignment="Center" Margin="0,0,10,0" ToolTip="原训练机脚本固定使用此端口"/>
+         <TextBox x:Name="DesktopPort" MaxLength="5" AutomationProperties.Name="桌面端口"/>
+        </DockPanel>
+       </Border>
+      </StackPanel>
+     </Border>
+     <Border x:Name="SshFields" Style="{StaticResource Section}" Margin="0,18,0,0">
+      <StackPanel>
+       <ToggleButton x:Name="Advanced" Cursor="Hand" Height="56" AutomationProperties.Name="高级设置">
+        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+         <Border Background="Transparent" CornerRadius="8" x:Name="Area"><DockPanel>
+          <Path DockPanel.Dock="Right" x:Name="Arrow" Data="M0,0 L6,6 12,0" Stroke="#566780" StrokeThickness="1.8" StrokeLineJoin="Round" RenderTransformOrigin=".5,.5" VerticalAlignment="Center" Margin="12,0,10,0"/>
+          <TextBlock Text="高级设置" Style="{StaticResource Label}"/>
+          <TextBlock Text="{Binding Tag,RelativeSource={RelativeSource TemplatedParent}}" TextAlignment="Right" VerticalAlignment="Center" Foreground="#505F75" FontSize="{DynamicResource Small}" TextTrimming="CharacterEllipsis"/>
+         </DockPanel></Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="Arrow" Property="RenderTransform"><Setter.Value><RotateTransform Angle="180"/></Setter.Value></Setter></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Area" Property="Background" Value="#F2F6FC"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Area" Property="BorderThickness" Value="1"/><Setter TargetName="Area" Property="BorderBrush" Value="#1769C6"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate></ToggleButton.Template>
+       </ToggleButton>
+       <StackPanel x:Name="Extra" Visibility="Collapsed">
+        <Border Height="1" Background="#E7EAF0"/>
+        <Border Style="{StaticResource Line}">
+         <DockPanel>
+          <TextBlock Text="私钥文件" Style="{StaticResource Label}"/>
+          <Button x:Name="Browse" DockPanel.Dock="Right" Content="浏览" Style="{StaticResource Plain}" ToolTip="选择私钥文件"/>
+          <TextBox x:Name="KeyFile" Tag="默认密钥或交互登录" AutomationProperties.Name="私钥文件"/>
+         </DockPanel>
+        </Border>
+        <DockPanel MinHeight="54">
+         <TextBlock Text="跳板机" Style="{StaticResource Label}"/><TextBox x:Name="Jump" Tag="SSH 别名或 用户@主机:端口" MaxLength="400" AutomationProperties.Name="跳板机"/>
+        </DockPanel>
+        <CheckBox x:Name="Silent" Style="{StaticResource Switch}" MinHeight="64">
+         <StackPanel Margin="0,5,0,10">
+          <TextBlock Text="静默连接" Style="{StaticResource Label}"/>
+          <TextBlock Text="仅用于已验证主机和免交互密钥" Style="{StaticResource Hint}" Margin="0,3,0,0"/>
+         </StackPanel>
+        </CheckBox>
+        <Border x:Name="ReprovisionLine" BorderThickness="0,1,0,0" BorderBrush="#E7EAF0" Padding="0,10,0,6">
+         <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+           <Button x:Name="ClearCred" Content="清除凭据" Style="{StaticResource Plain}" Foreground="#B42318" ToolTip="删除本机加密保存的 SSH 密码" Margin="0,0,4,0"/>
+           <Button x:Name="Reprovision" Content="重新配置环境" Style="{StaticResource Plain}" ToolTip="探测远端环境并按需增量部署远程桌面组件"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center">
+           <TextBlock Text="远端桌面环境" Style="{StaticResource Label}"/>
+           <TextBlock x:Name="ProvisionState" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+          </StackPanel>
+         </DockPanel>
+        </Border>
+        <TextBlock x:Name="Note" Style="{StaticResource Hint}" Margin="0,4,0,12"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+ </DockPanel>
+</Grid>
+</Window>
+
