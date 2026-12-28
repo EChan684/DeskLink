@@ -1,5 +1,15 @@
 # DeskLink
 
+<p align="center">
+  <a href="https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi"><img src="docs/download-windows.svg" width="510" alt="立即下载 DeskLink 3.1.3 安装包（Windows x64）"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi">⬇ 点击直接下载 MSI 安装包（3.25 MiB）</a></strong> · <a href="https://github.com/EChan684/DeskLink/releases/tag/v3.1.3">版本说明与 SHA-256 校验</a>
+</p>
+
+**Windows 10 / 11 x64** · 双击 MSI 即可安装，内含 TightVNC Viewer 和备用 OpenSSH 客户端，无需编译。
+
 在 Windows 上管理多台云端训练机，打开远程桌面和 SSH 终端，双向传输数据集、模型和训练结果。
 
 **已适配 AutoDL、智星云、恒源云。** 三个平台都可以使用 SSH 多通道直传，恒源云还支持通过个人数据空间中转文件。
@@ -8,7 +18,7 @@
 
 ## 第一次连接
 
-1. 在 Windows 10 或 11 x64 上[从源码构建](#从源码构建)并启动 DeskLink。运行客户端需要 .NET Framework 4.8 或更高版本。
+1. [下载 DeskLink 3.1.3 安装包](https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi)。该 MSI 未签名，请先[核对 SHA-256](https://github.com/EChan684/DeskLink/releases/tag/v3.1.3)，再双击安装并启动 DeskLink。运行客户端需要 .NET Framework 4.8 或更高版本。
 2. 在云平台控制台复制实例的 SSH 登录命令。点击 **＋ 添加**，给机器起名，把命令粘贴到「机器地址」。例如 `ssh -p 2222 demo@gpu.example.com` 会自动填入主机、用户名和端口。
 3. 需要图形界面时选择 **Linux 远程桌面**。只想查看日志或执行命令时选 **仅 SSH 终端**。私钥和跳板机可在「高级设置」中指定。
 4. 首次连接前请通过可信渠道核对主机指纹，并保持「静默连接」关闭。点击 **保存并连接**，按提示完成登录。之后可以双击左侧机器名重新连接。
@@ -35,7 +45,7 @@
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\compile.ps1
 ```
 
-**使用 VNC 桌面或制作安装包** 前，请从 [TightVNC 官网](https://www.tightvnc.com/download.php) 获取 Windows 版 TightVNC Viewer，将 `tvnviewer.exe` 放在 `payload\DeskLink.exe` 旁边。3.1.3 使用的 Viewer 版本为 2.8.85。仓库未附带这个第三方程序。
+**仅自行编译时需要此步骤。** 如需使用 VNC 桌面或制作安装包，请从 [TightVNC 官网](https://www.tightvnc.com/download.php) 获取 Windows 版 TightVNC Viewer，将 `tvnviewer.exe` 放在 `payload\DeskLink.exe` 旁边。3.1.3 的 MSI 已包含 Viewer 2.8.85。
 
 ```powershell
 # 直接运行
