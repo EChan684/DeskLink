@@ -31,7 +31,8 @@
 在 Windows x64 上安装 .NET Framework 4.8，在仓库根目录打开 PowerShell。编译脚本会生成主程序、密码提示助手和本地检查程序。
 
 ```powershell
-powershell.exe -NoProfile -File .\compile.ps1
+# 先审阅 compile.ps1。下面的执行策略只作用于本次编译进程。
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\compile.ps1
 ```
 
 **使用 VNC 桌面或制作安装包** 前，请从 [TightVNC 官网](https://www.tightvnc.com/download.php) 获取 Windows 版 TightVNC Viewer，将 `tvnviewer.exe` 放在 `payload\DeskLink.exe` 旁边。3.1.3 使用的 Viewer 版本为 2.8.85。仓库未附带这个第三方程序。
