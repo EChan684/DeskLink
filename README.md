@@ -1,12 +1,6 @@
 # DeskLink
 
-<p align="center">
-  <a href="https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi"><img src="docs/download-windows.svg" width="510" alt="立即下载 DeskLink 3.1.3 安装包（Windows x64）"></a>
-</p>
-
-<p align="center">
-  <strong><a href="https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi">⬇ 点击直接下载 MSI 安装包（3.25 MiB）</a></strong> · <a href="https://github.com/EChan684/DeskLink/releases/tag/v3.1.3">版本说明与 SHA-256 校验</a>
-</p>
+### [下载 MSI](https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi)
 
 **Windows 10 / 11 x64** · 双击 MSI 即可安装，内含 TightVNC Viewer 和备用 OpenSSH 客户端，无需编译。
 
@@ -18,7 +12,7 @@
 
 ## 第一次连接
 
-1. [下载 DeskLink 3.1.3 安装包](https://github.com/EChan684/DeskLink/releases/download/v3.1.3/DeskLink-3.1.3-x64.msi)。该 MSI 未签名，请先[核对 SHA-256](https://github.com/EChan684/DeskLink/releases/tag/v3.1.3)，再双击安装并启动 DeskLink。运行客户端需要 .NET Framework 4.8 或更高版本。
+1. DeskLink 3.1.3 的 MSI 未签名，请先[核对 SHA-256](https://github.com/EChan684/DeskLink/releases/tag/v3.1.3)，再双击安装并启动 DeskLink。运行客户端需要 .NET Framework 4.8 或更高版本。
 2. 在云平台控制台复制实例的 SSH 登录命令。点击 **＋ 添加**，给机器起名，把命令粘贴到「机器地址」。例如 `ssh -p 2222 demo@gpu.example.com` 会自动填入主机、用户名和端口。
 3. 需要图形界面时选择 **Linux 远程桌面**。只想查看日志或执行命令时选 **仅 SSH 终端**。私钥和跳板机可在「高级设置」中指定。
 4. 首次连接前请通过可信渠道核对主机指纹，并保持「静默连接」关闭。点击 **保存并连接**，按提示完成登录。之后可以双击左侧机器名重新连接。
